@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Modeling Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Modeling portfolio — replace images and text with your work." />
+  <style>
+    :root{
+      --bg:#0f0f10; --card:#0f1113; --muted:#9aa3a8; --accent:#f5c548;
+      --max-w:1200px; --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Arial; background:linear-gradient(180deg,#050505 0%,#070809 60%); color:#fff; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.5;
+    }
+    .container{max-width:var(--max-w); margin:40px auto; padding:24px}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:24px}
+    .brand{display:flex; align-items:center; gap:16px}
+    .logo{width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#ffd88a); display:grid; place-items:center; color:#0a0a0a; font-weight:800}
+    h1{font-size:20px; margin:0}
+    p.lead{color:var(--muted); margin:2px 0 0 0; font-size:13px}
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600}
+    nav a.cta{background:var(--accent); color:#0a0a0a; padding:8px 12px; border-radius:8px}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-top:28px}
+    .hero-left{padding:28px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:16px}
+    .headline{font-size:34px; margin:0 0 10px 0; letter-spacing:-0.4px}
+    .sub{color:var(--muted); margin-bottom:16px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{background:var(--glass); padding:8px 10px; border-radius:999px; font-size:13px; color:var(--muted)}
+
+    .hero-right{border-radius:16px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .hero-img{display:block; width:100%; height:100%; object-fit:cover; min-height:320px}
+
+    /* Gallery */
+    .section-title{display:flex; align-items:center; justify-content:space-between; gap:16px; margin:36px 0 16px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .card{position:relative; border-radius:10px; overflow:hidden; background:#111}
+    .card img{width:100%; height:100%; object-fit:cover; display:block}
+    .card .meta{position:absolute; left:12px; bottom:12px; color:#fff; font-weight:600; background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.5)); padding:6px 8px; border-radius:8px; font-size:13px}
+
+    /* About + Contact */
+    .split{display:grid; grid-template-columns:1fr 380px; gap:20px; margin-top:28px}
+    .about{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:20px; border-radius:12px}
+    .about h3{margin-top:0}
+    .contact{padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+    .contact label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+    .contact input, .contact textarea{width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:#fff; resize:vertical}
+    .btn{display:inline-block; padding:10px 14px; border-radius:10px; background:var(--accent); color:#0a0a0a; font-weight:700; text-decoration:none}
+
+    footer{color:var(--muted); margin:40px 0 80px; text-align:center}
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; display:none; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; z-index:1200}
+    .lightbox img{max-width:90%; max-height:90%; border-radius:10px}
+    .lightbox.show{display:flex}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{order:-1}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .split{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+      .logo{width:46px;height:46px}
+      .headline{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">YN</div>
+        <div>
+          <h1>Your Name</h1>
+          <p class="lead">Model | Creative | Portfolio</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#portfolio">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h2 class="headline">Visual storytelling through fashion and motion.</h2>
+        <p class="sub">Select editorial, commercial and streetwear work. Replace the placeholder images in the gallery below with your shoots.</p>
+        <div class="tags">
+          <div class="tag">Height: 1.75m</div>
+          <div class="tag">Eyes: Brown</div>
+          <div class="tag">Hair: Black</div>
+          <div class="tag">Based in: Johannesburg</div>
+        </div>
+        <div style="margin-top:16px">
+          <a href="#contact" class="btn">Book / Contact</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <!-- Replace this image with your hero image -->
+        <img class="hero-img" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Hero image">
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h3 id="portfolio">Portfolio</h3>
+      <div style="color:var(--muted); font-size:14px">Click an image to view larger</div>
+    </div>
+
+    <div class="grid" id="gallery">
+      <!-- Copy/paste or replace img src with your images. Keep same structure. -->
+      <div class="card"><img src="https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="work-1" data-caption="Editorial — Jan 2025"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="work-2" data-caption="Commercial — Mar 2024"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1520975912246-8c4a10f6f9d2?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="work-3" data-caption="Streetwear — Oct 2024"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="work-4" data-caption="Lookbook — Feb 2025"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="work-5" data-caption="Portrait — Aug 2024"></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="work-6" data-caption="Runway — Nov 2023"></div>
+    </div>
+
+    <div class="split">
+      <div class="about" id="about">
+        <h3>About Me</h3>
+        <p>Hello — I'm <strong>Your Name</strong>, a model working across editorial, commercial and streetwear projects. I love bold colours, high-contrast lighting and storytelling through movement. Currently available for local and international bookings.</p>
+        <ul style="color:var(--muted);">
+          <li>Represented by: <strong>Your Agency</strong> (if applicable)</li>
+          <li>Measurements: Height 175cm • Bust 86cm • Waist 64cm • Hips 92cm</li>
+          <li>Selected collaborations: Brand A, Brand B, Photographer X</li>
+        </ul>
+
+        <h4 style="margin-top:12px">Download CV / Comp Card</h4>
+        <p style="color:var(--muted); margin-top:6px">You can link a PDF comp card here once uploaded to your host.</p>
+        <a class="btn" href="#">Download</a>
+      </div>
+
+      <aside class="contact" id="contact">
+        <h3>Contact</h3>
+        <p style="color:var(--muted); margin-top:6px">For bookings & collaborations email:</p>
+        <p style="font-weight:700">booking@youremail.com</p>
+
+        <form onsubmit="return sendMail(event)">
+          <label for="name">Name</label>
+          <input id="name" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input id="email" placeholder="you@example.com" type="email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about the project" required></textarea>
+
+          <div style="margin-top:12px"><button class="btn" type="submit">Send Email</button></div>
+        </form>
+
+        <div style="margin-top:16px; color:var(--muted); font-size:13px">
+          Social
+          <div style="margin-top:8px; display:flex; gap:10px">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Your Name • Built with ♥
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="hideLightbox(event)">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightbox behaviour
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+
+    gallery.addEventListener('click', (e)=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      lbImg.src = img.src.replace('q=80&w=800','q=80&w=1600');
+      lbImg.alt = img.alt || '';
+      lightbox.classList.add('show');
+    });
+
+    function hideLightbox(e){
+      if(e.target !== lbImg) lightbox.classList.remove('show');
+    }
+
+    // Simple mailto form fallback
+    function sendMail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent('Booking request from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = `mailto:booking@youremail.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    // Tips printed to console for quick editing
+    console.log('Portfolio template loaded. Replace images (inside #gallery) with your own image URLs.');
+  </script>
+</body>
+</html>
